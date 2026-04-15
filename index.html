@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Paws & Plume | Luxury Pet Accessories & Care</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FEF9F5;
+            color: #1A2A1A;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --lavender: #E8D9FF;
+            --purple-main: #9B7ED9;
+            --purple-deep: #6B4C9A;
+            --sage: #C8E6C9;
+            --mint: #DCFCE8;
+            --forest: #5A8F4C;
+            --forest-deep: #2E5A2A;
+            --white: #FFFFFF;
+            --cream: #FFF9F0;
+            --text-dark: #2D3A2A;
+            --text-muted: #5A6B55;
+        }
+
+        h1, h2, h3, .logo, .serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #EDE0F0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2.1rem;
+            background: linear-gradient(135deg, var(--purple-deep), var(--forest));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--forest);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--purple-main); }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--purple-main);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-outline {
+            border: 1.5px solid var(--purple-main);
+            padding: 8px 22px;
+            border-radius: 40px;
+            background: transparent;
+            color: var(--purple-deep);
+        }
+        .btn-outline:hover { background: var(--purple-main); color: white; }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            padding: 60px 0;
+        }
+        .hero-content { flex: 1; }
+        .hero-content h1 { font-size: 4rem; line-height: 1.1; color: var(--text-dark); }
+        .hero-image {
+            flex: 1;
+            height: 450px;
+            background: url('https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=800&auto=format') center/cover;
+            border-radius: 40px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.05);
+        }
+        .btn-primary {
+            background: linear-gradient(100deg, var(--purple-main), var(--forest));
+            padding: 12px 32px;
+            border-radius: 40px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* Section */
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 50px 0 20px;
+        }
+        .product-grid, .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .product-card, .service-card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 20px;
+            transition: 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f0e6f5;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px rgba(107,76,154,0.1); }
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+        .price { font-weight: 700; color: var(--purple-deep); font-size: 1.3rem; margin: 8px 0; }
+        .add-to-cart {
+            background: var(--forest);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .booking-btn {
+            background: var(--purple-main);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .close-modal { float: right; font-size: 28px; cursor: pointer; }
+        .checkout-btn { background: var(--forest); color: white; padding: 12px; border-radius: 40px; width: 100%; margin-top: 20px; border: none; }
+
+        .fake-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--forest);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+            display: none;
+        }
+
+        footer {
+            background: #2A2A2A;
+            color: #ccc;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+        }
+        @media (max-width: 800px) {
+            .container { padding: 0 20px; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-inner">
+        <div class="logo">
+            <h1>PAWS & PLUME</h1>
+            <p>Luxury • Care • Accessories</p>
+        </div>
+        <div class="nav-links">
+            <a href="#shop">Shop</a>
+            <a href="#services-book">Services</a>
+            <a href="#medical">Medical</a>
+            <a href="#grooming">Grooming</a>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag fa-lg"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <a href="#booking-section" class="btn-outline">Book Now</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-content">
+                <span style="color: var(--forest); letter-spacing: 3px;">✨ BOUTIQUE & WELLNESS</span>
+                <h1>Enter as a pet.<br>Leave as an icon.</h1>
+                <p>From medical care to artisanal collars, we deliver sophistication for every companion. Shop 500+ premium accessories, book grooming, vet consultations online.</p>
+                <a href="#shop" class="btn-primary">Shop Now →</a>
+                <a href="#services-book" style="margin-left: 16px; display: inline-block; margin-top:20px;">Explore Services</a>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+    </div>
+
+    <!-- SHOP SECTION - ALL KINDS OF ANIMAL ACCESSORIES -->
+    <div class="container" id="shop">
+        <h2 class="section-title">🛍️ Luxury Accessories for All Pets</h2>
+        <div class="product-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- GROOMING & MEDICAL SERVICES (BOOK ONLINE) -->
+    <div class="container" id="services-book">
+        <h2 class="section-title">✧ Professional Services — Book Online ✧</h2>
+        <div class="service-grid" id="servicesGrid"></div>
+    </div>
+
+    <!-- MEDICAL CARE SECTION -->
+    <div class="container" id="medical">
+        <h2 class="section-title">🩺 Veterinary & Medical Care</h2>
+        <div class="service-grid" id="medicalGrid"></div>
+    </div>
+
+    <!-- GROOMING SECTION -->
+    <div class="container" id="grooming">
+        <h2 class="section-title">✂️ Bespoke Grooming Studio</h2>
+        <div class="service-grid" id="groomingGrid"></div>
+    </div>
+
+    <!-- BOOKING FORM SECTION -->
+    <div class="container" id="booking-section" style="background: linear-gradient(145deg, #F3EDFC, #E6F4E6); border-radius: 48px; padding: 40px; margin: 50px auto;">
+        <h2 style="text-align: center;">📅 Schedule an Appointment</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Grooming, vet checkup, spa bath — select a service and time.</p>
+        <form id="bookingForm" style="max-width: 600px; margin: 0 auto;">
+            <input type="text" placeholder="Your name" id="bookName" style="width:100%; padding:14px; margin:10px 0; border-radius:60px; border:1px solid #ccc;" required>
+            <input type="email" placeholder="Email" id="bookEmail" style="width:100%; padding:14px; margin:10px 0; border-radius:60px;" required>
+            <select id="bookService" style="width:100%; padding:14px; margin:10px 0; border-radius:60px;">
+                <option>Signature Spa Bath (Organic) - $89</option>
+                <option>Precision Grooming & Styling - $120</option>
+                <option>Vet Wellness Checkup - $75</option>
+                <option>Dental Cleaning + Breath Care - $95</option>
+                <option>De-shedding Treatment - $65</option>
+                <option>Nail Trim & Paw Balm - $35</option>
+            </select>
+            <input type="date" id="bookDate" style="width:100%; padding:14px; margin:10px 0; border-radius:60px;">
+            <button type="submit" style="background: var(--purple-deep); color:white; padding:14px; width:100%; border-radius:60px; border:none; font-weight:bold;">Confirm Booking →</button>
+        </form>
+        <p id="bookingMessage" style="text-align:center; margin-top:16px; color:green;"></p>
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h3>Your Cart</h3>
+            <div id="cartItems"></div>
+            <div id="cartTotal" style="font-size: 1.4rem; margin: 15px 0;"></div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout (Demo)</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+            <div><h3 style="color:white;">Paws & Plume</h3><p>Luxury essentials & medical care for all companions.</p></div>
+            <div><i class="fas fa-map-pin"></i> 42 Wooster St, NYC<br><i class="fas fa-phone"></i> +1 (212) 555-0972</div>
+            <div><i class="fab fa-instagram"></i> @pawsandplume<br><i class="fab fa-tiktok"></i> @pawsplume</div>
+        </div>
+        <hr style="margin: 30px 0; border-color:#444;">
+        <p style="text-align:center;">© 2025 Paws & Plume — Ethical. Sustainable. Iconic.</p>
+    </div>
+</footer>
+<div id="toastMsg" class="fake-toast">✓ Added to cart</div>
+
+<script>
+    // ---------- FAKE DATA (realistic products: all kinds of animals) ----------
+    const products = [
+        { id: 1, name: "Hand-Stitched Leather Dog Collar", price: 89, category: "dog", img: "https://m.media-amazon.com/images/I/71njxfY42PL.jpg", type: "accessory" },
+        { id: 2, name: "Minimalist Ceramic Cat Bowl", price: 34, category: "cat", img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&auto=format", type: "accessory" },
+        { id: 3, name: "Ergonomic Harness (Small Pet)", price: 55, category: "dog", img: "https://images.unsplash.com/photo-1591946614720-90a587da4a36?w=400&auto=format", type: "accessory" },
+        { id: 4, name: "Organic Grain-Free Treats (Duck)", price: 18, category: "dog/cat", img: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=400&auto=format", type: "treats" },
+        { id: 5, name: "Memory Foam Orthopedic Bed", price: 129, category: "dog/cat", img: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&auto=format", type: "bedding" },
+        { id: 6, name: "Weather-Resistant Rain Coat", price: 48, category: "dog", img: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=400&auto=format", type: "apparel" },
+        { id: 7, name: "Kitten Teething Toy Set", price: 15, category: "cat", img: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=400&auto=format", type: "toys" },
+        { id: 8, name: "Bunny Hay Feeder Ceramic", price: 27, category: "rabbit", img: "https://images.unsplash.com/photo-1535241749838-299277b6305f?w=400&auto=format", type: "small animal" },
+        { id: 9, name: "Bird Perch & Ladder Set", price: 32, category: "bird", img: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=400&auto=format", type: "accessory" },
+        { id: 10, name: "Reptile Heat Lamp + Thermostat", price: 62, category: "reptile", img: "https://reptizoo.store/cdn/shop/products/71l3bBzo6oL._AC_SL1500_grande.jpg?v=1773393025", type: "terrarium" },
+        { id: 11, name: "Luxury Catnip Silvervine Blend", price: 12, category: "cat", img: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&auto=format", type: "treats" },
+        { id: 12, name: "Pet First Aid Kit (Premium)", price: 45, category: "all", img: "https://images.unsplash.com/photo-1584515933487-779824d29309?w=400&auto=format", type: "medical" }
+    ];
+
+    const servicesList = [
+        { id: 101, name: "🐾 Signature Spa Bath", desc: "Oatmeal soak + blueberry facial + blow-dry", price: 89, duration: "60min", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&auto=format" },
+        { id: 102, name: "✂️ Breed-Specific Styling", desc: "Precision trim & de-shedding", price: 120, duration: "90min", img: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=400&auto=format" }
+    ];
+    const medicalServices = [
+        { id: 201, name: "🩺 Full Wellness Exam", desc: "Vaccinations, parasite check, nutrition plan", price: 75, duration: "30min", img: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=400&auto=format" },
+        { id: 202, name: "🦷 Dental Scaling & Polish", desc: "Anesthesia-free teeth cleaning", price: 95, duration: "45min", img: "https://image.petmd.com/files/styles/978x550/public/2023-05/anesthesia-free-dental.jpg" }
+    ];
+    const groomingSpecial = [
+        { id: 301, name: "💧 De-shedding Treatment", desc: "Furminator + hydrating mask", price: 65, duration: "50min", img: "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=400&auto=format" },
+        { id: 302, name: "🐾 Pawdicure + Nail Art", desc: "Nail trim, filing, pet-safe polish", price: 35, duration: "25min", img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&auto=format" }
+    ];
+
+    let cart = [];
+    function updateCartUI() {
+        document.getElementById('cartCount').innerText = cart.reduce((sum, i) => sum + i.qty, 0);
+        if(document.getElementById('cartItems')) {
+            const cartDiv = document.getElementById('cartItems');
+            let total = 0;
+            cartDiv.innerHTML = '';
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                cartDiv.innerHTML += `<div class="cart-item">${item.name} x${item.qty} <span>$${item.price * item.qty}</span> <button style="background:#ccc; border:none; border-radius:20px; padding:2px 10px;" onclick="removeFromCart(${item.id})">remove</button></div>`;
+            });
+            document.getElementById('cartTotal').innerText = `Total: $${total}`;
+        }
+    }
+    window.addToCart = (product) => {
+        const existing = cart.find(i => i.id === product.id);
+        if(existing) existing.qty++;
+        else cart.push({ ...product, qty: 1 });
+        updateCartUI();
+        const toast = document.getElementById('toastMsg');
+        toast.style.display = 'block';
+        setTimeout(() => toast.style.display = 'none', 1500);
+    };
+    window.removeFromCart = (id) => {
+        cart = cart.filter(i => i.id !== id);
+        updateCartUI();
+    };
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        grid.innerHTML = products.map(p => `
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('${p.img}');"></div>
+                <h3>${p.name}</h3>
+                <p>${p.category.toUpperCase()} · ${p.type}</p>
+                <div class="price">$${p.price}</div>
+                <button class="add-to-cart" onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+            </div>
+        `).join('');
+    }
+    function renderServiceGrid(containerId, items, typeLabel) {
+        const grid = document.getElementById(containerId);
+        if(grid) grid.innerHTML = items.map(s => `
+            <div class="service-card">
+                <div class="product-img" style="background-image: url('${s.img}'); height:160px;"></div>
+                <h3>${s.name}</h3>
+                <p>${s.desc}</p>
+                <p><strong>$${s.price}</strong> · ${s.duration}</p>
+                <button class="booking-btn" onclick="bookServiceDirect('${s.name}', ${s.price})">Book Online →</button>
+            </div>
+        `).join('');
+    }
+    window.bookServiceDirect = (name, price) => {
+        document.getElementById('bookService').value = `${name} - $${price}`;
+        document.getElementById('booking-section').scrollIntoView({ behavior: 'smooth' });
+        alert(`Service "${name}" selected. Please complete the form below.`);
+    };
+    document.getElementById('bookingForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('bookName').value;
+        const service = document.getElementById('bookService').value;
+        const date = document.getElementById('bookDate').value;
+        if(name && date) {
+            document.getElementById('bookingMessage').innerHTML = `✅ Thank you ${name}! Your ${service} is booked for ${date}. A confirmation email sent (demo).`;
+            this.reset();
+        } else alert("Please fill all fields.");
+    });
+    // Modal logic
+    const modal = document.getElementById('cartModal');
+    const cartIconBtn = document.getElementById('cartIcon');
+    const closeModal = document.getElementById('closeModal');
+    cartIconBtn.onclick = () => { updateCartUI(); modal.style.display = 'flex'; };
+    closeModal.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+    document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+        if(cart.length === 0) alert("Cart is empty");
+        else { alert("Demo checkout: Thank you for your order! Total: $" + cart.reduce((s,i)=>s+(i.price*i.qty),0)); cart = []; updateCartUI(); modal.style.display = 'none'; }
+    });
+    renderProducts();
+    renderServiceGrid('servicesGrid', servicesList);
+    renderServiceGrid('medicalGrid', medicalServices);
+    renderServiceGrid('groomingGrid', groomingSpecial);
+    updateCartUI();
+</script>
+</body>
+</html>
